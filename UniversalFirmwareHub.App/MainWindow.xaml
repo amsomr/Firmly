@@ -1,0 +1,42 @@
+<ui:FluentWindow x:Class="UniversalFirmwareHub.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:views="clr-namespace:UniversalFirmwareHub.App.Views"
+        mc:Ignorable="d"
+        Title="Universal Firmware Hub" Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="Mica">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <ui:TitleBar Grid.Row="0" Title="Universal Firmware Hub" />
+
+        <ui:NavigationView Grid.Row="1" PaneDisplayMode="Left">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Apple24}" Content="Apple" TargetPageType="{x:Type views:FirmwareListView}" />
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Phone24}" Content="Xiaomi" TargetPageType="{x:Type views:FirmwareListView}" />
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Code24}" Content="Google" TargetPageType="{x:Type views:FirmwareListView}" />
+            </ui:NavigationView.MenuItems>
+            
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Settings24}" Content="Settings" />
+            </ui:NavigationView.FooterMenuItems>
+            
+            <ui:NavigationView.ContentOverlay>
+                <Grid>
+                    <!-- Main Content Frame is handled by NavigationView -->
+                    <!-- But we might need manual handling if not using Frame-based navigation fully in this scaffold -->
+                    <views:FirmwareListView Margin="20" />
+                </Grid>
+            </ui:NavigationView.ContentOverlay>
+        </ui:NavigationView>
+    </Grid>
+</ui:FluentWindow>

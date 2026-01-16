@@ -1,0 +1,61 @@
+<UserControl x:Class="UniversalFirmwareHub.App.Views.FirmwareListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="0,10,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Search Header -->
+        <Border Grid.Row="0" Margin="0,0,0,15" Padding="15" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+            <StackPanel Orientation="Horizontal">
+                <ui:TextBox Width="300" PlaceholderText="Search device (e.g. iPhone 15, Redmi Note 13)" Icon="{ui:SymbolIcon Search24}" />
+                <ui:Button Content="Search" Appearance="Primary" Margin="10,0,0,0" />
+            </StackPanel>
+        </Border>
+        
+        <!-- Results -->
+        <DataGrid Grid.Row="1" AutoGenerateColumns="False" HeadersVisibility="Column" SelectionMode="Single"
+                  CanUserAddRows="False" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Device" Width="*" Binding="{Binding Model}" />
+                <DataGridTextColumn Header="Version" Width="100" Binding="{Binding Version}" />
+                <DataGridTextColumn Header="Date" Width="120" Binding="{Binding ReleaseDate}" />
+                <DataGridCheckBoxColumn Header="Signed" Width="80" Binding="{Binding Signed}" />
+                <DataGridTemplateColumn Header="Action" Width="140">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ui:Button Icon="{ui:SymbolIcon ArrowDownload24}" Content="Download" Appearance="Secondary" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        
+        <!-- Download Status (Floating or Docked) -->
+        <ui:Card Grid.Row="2" Margin="0,15,0,0" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Downloading: iPhone16,1_17.0.ipsw" FontWeight="SemiBold" />
+                    <ProgressBar Value="45" Maximum="100" Height="4" Margin="0,5,0,0" />
+                    <TextBlock Text="45% · 12.5 MB/s · 2 mins left" FontSize="11" Opacity="0.7" Margin="0,2,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:Button Icon="{ui:SymbolIcon Pause24}" Appearance="Transparent" />
+                    <ui:Button Icon="{ui:SymbolIcon Dismiss24}" Appearance="Transparent" />
+                </StackPanel>
+            </Grid>
+        </ui:Card>
+    </Grid>
+</UserControl>
